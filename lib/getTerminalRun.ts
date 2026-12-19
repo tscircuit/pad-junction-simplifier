@@ -32,6 +32,9 @@ export function getTerminalRun(
   const first = points[startIndex]!
   const dx = first.x - terminal.x
   const dy = first.y - terminal.y
+  const firstLength = Math.hypot(dx, dy)
+  const ux = dx / firstLength
+  const uy = dy / firstLength
   while (
     startIndex + direction >= 0 &&
     startIndex + direction < points.length
@@ -40,9 +43,9 @@ export function getTerminalRun(
     const previous = points[startIndex]!
     if (
       next.z !== terminal.z ||
-      Math.abs(dx * (next.y - terminal.y) - dy * (next.x - terminal.x)) >
+      Math.abs(ux * (next.y - terminal.y) - uy * (next.x - terminal.x)) >
         EPSILON ||
-      dx * (next.x - previous.x) + dy * (next.y - previous.y) <= EPSILON
+      ux * (next.x - previous.x) + uy * (next.y - previous.y) <= EPSILON
     )
       break
     startIndex += direction

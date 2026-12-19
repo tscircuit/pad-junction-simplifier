@@ -13,8 +13,12 @@ export function getUniqueValidZLayersFromLayerNames(
       case "bottom":
         zLayers.push(layerCount - 1)
         break
-      default:
-        zLayers.push(parseInt(layerName.slice(5)))
+      default: {
+        const match = /^inner([1-9]\d*)$/.exec(layerName)
+        if (!match) break
+        const innerZ = Number(match[1])
+        if (innerZ < layerCount - 1) zLayers.push(innerZ)
+      }
     }
   }
   return getUniqueValidZLayers(zLayers, layerCount)

@@ -1,7 +1,11 @@
 import { getUniqueValidZLayers } from "./getUniqueValidZLayers"
 import { getUniqueValidZLayersFromLayerNames } from "./getUniqueValidZLayersFromLayerNames"
 
-type LayerMappedObject = { __zLayers?: number[]; layers?: string[] }
+type LayerMappedObject = {
+  __zLayers?: number[]
+  zLayers?: number[]
+  layers?: string[]
+}
 
 /** Derive canonical layers without mutating the caller's objects. */
 export function createObjectsWithZLayers<T extends LayerMappedObject>(
@@ -10,7 +14,7 @@ export function createObjectsWithZLayers<T extends LayerMappedObject>(
 ): Array<T & { __zLayers: number[] }> {
   const allZLayers = Array.from({ length: layerCount }, (_, i) => i)
   return objects.map((object) => {
-    let candidateZLayers = object.__zLayers
+    let candidateZLayers = object.__zLayers ?? object.zLayers
     if (candidateZLayers === undefined && object.layers) {
       candidateZLayers = getUniqueValidZLayersFromLayerNames(
         object.layers,
